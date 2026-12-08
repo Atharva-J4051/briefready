@@ -1,0 +1,160 @@
+{
+  "sentence": "Small-sample results from the team's own test set; real and synthetic examples are counted separately.",
+  "examples": {
+    "requests_evaluated": 10,
+    "real": 0,
+    "synthetic": 10,
+    "changes_evaluated": 15
+  },
+  "metrics": {
+    "evidence": {
+      "n": 40,
+      "valid_share": 1.0,
+      "ai_inferred_share": 0.0,
+      "unverified_quotes": 0
+    },
+    "gaps": {
+      "n": 10,
+      "true_positives": 7,
+      "false_positives": 2,
+      "false_negatives": 19,
+      "precision": 0.7777777777777778,
+      "recall": 0.2692307692307692,
+      "f1": 0.39999999999999997,
+      "per_request": [
+        {
+          "id": "R01",
+          "false_positives": [],
+          "false_negatives": [
+            "content_ready",
+            "hosting_domain",
+            "pages"
+          ]
+        },
+        {
+          "id": "R02",
+          "false_positives": [
+            "deadline"
+          ],
+          "false_negatives": [
+            "content_ready",
+            "core_features"
+          ]
+        },
+        {
+          "id": "R03",
+          "false_positives": [],
+          "false_negatives": [
+            "hosting_domain"
+          ]
+        },
+        {
+          "id": "R04",
+          "false_positives": [],
+          "false_negatives": [
+            "copy_text"
+          ]
+        },
+        {
+          "id": "R05",
+          "false_positives": [],
+          "false_negatives": [
+            "brand_assets",
+            "copy_text",
+            "deliverable_format"
+          ]
+        },
+        {
+          "id": "R06",
+          "false_positives": [],
+          "false_negatives": [
+            "revisions"
+          ]
+        },
+        {
+          "id": "R07",
+          "false_positives": [],
+          "false_negatives": [
+            "deliverable_format",
+            "raw_footage",
+            "video_duration"
+          ]
+        },
+        {
+          "id": "R08",
+          "false_positives": [],
+          "false_negatives": [
+            "revisions"
+          ]
+        },
+        {
+          "id": "R09",
+          "false_positives": [],
+          "false_negatives": [
+            "deliverable_scope",
+            "source_inputs",
+            "tone_and_audience"
+          ]
+        },
+        {
+          "id": "R10",
+          "false_positives": [
+            "deadline"
+          ],
+          "false_negatives": [
+            "revisions"
+          ]
+        }
+      ]
+    },
+    "change_detection": {
+      "n": 15,
+      "accuracy": 0.6666666666666666,
+      "matched_id_share": 0.8,
+      "confusion": {
+        "in_scope": {
+          "in_scope": 2,
+          "new": 1,
+          "contradicts": 0,
+          "clarification": 0,
+          "needs_review": 0
+        },
+        "new": {
+          "in_scope": 0,
+          "new": 3,
+          "contradicts": 1,
+          "clarification": 0,
+          "needs_review": 0
+        },
+        "contradicts": {
+          "in_scope": 0,
+          "new": 0,
+          "contradicts": 3,
+          "clarification": 0,
+          "needs_review": 0
+        },
+        "clarification": {
+          "in_scope": 0,
+          "new": 1,
+          "contradicts": 0,
+          "clarification": 2,
+          "needs_review": 0
+        },
+        "needs_review": {
+          "in_scope": 0,
+          "new": 1,
+          "contradicts": 1,
+          "clarification": 0,
+          "needs_review": 0
+        }
+      }
+    },
+    "dod_quality": {
+      "n": 20,
+      "measurable_count": 20,
+      "measurable_share": 1.0
+    }
+  },
+  "errors": [],
+  "error_count": 0
+}
