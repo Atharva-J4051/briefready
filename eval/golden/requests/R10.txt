@@ -1,0 +1,1 @@
+Clean and merge 3 supplier price PDFs into one Google Sheet with columns SKU, Item Name, Unit Price, and GST Rate. Share the sheet link when done before Friday 2026-12-18.
