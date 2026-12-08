@@ -1,0 +1,159 @@
+work_type: web
+reviewed_by: null
+items:
+  - id: pages
+    label: Number and names of pages or screens
+    critical: true
+    question:
+      en: "How many pages or screens do you need, such as a landing page or multi-page site?"
+      hinglish: "Aapko kitne pages ya screens chahiye, jaise single landing page ya multiple pages?"
+    options:
+      - en: "Single landing page"
+        hinglish: "Sirf ek landing page"
+      - en: "2 to 4 pages"
+        hinglish: "2 se 4 pages"
+      - en: "5 to 8 pages"
+        hinglish: "5 se 8 pages"
+      - en: "More than 8 pages or screens"
+        hinglish: "8 se zyada pages ya screens"
+    client_provides: false
+    glossary_terms:
+      - landing_page
+
+  - id: core_features
+    label: Main user actions and features
+    critical: true
+    question:
+      en: "What main actions should visitors be able to take on the site or app?"
+      hinglish: "Visitors ko website ya app par kaunse main kaam karne chahiye?"
+    options:
+      - en: "Show info and enquiry form"
+        hinglish: "Info dikhana aur enquiry form"
+      - en: "WhatsApp chat and booking"
+        hinglish: "WhatsApp chat aur booking"
+      - en: "Online orders and payments"
+        hinglish: "Online orders aur payment"
+      - en: "User accounts and dashboard"
+        hinglish: "User login aur dashboard"
+    client_provides: false
+    glossary_terms: []
+
+  - id: content_ready
+    label: Text, photos, and product details
+    critical: true
+    question:
+      en: "Who will provide the text, photos, and logo for the pages?"
+      hinglish: "Pages ke liye text, photos aur logo kaun dega?"
+    options:
+      - en: "I will send everything"
+        hinglish: "Main sab kuch bhej dunga"
+      - en: "I have some, need help with rest"
+        hinglish: "Kuch ready hai, baaki help chahiye"
+      - en: "Need freelancer to arrange all"
+        hinglish: "Freelancer ko sab arrange karna hoga"
+    client_provides: true
+    glossary_terms: []
+
+  - id: responsive_devices
+    label: Mobile and desktop screen support
+    critical: false
+    question:
+      en: "Does the layout need to be responsive across phones, tablets, and laptops?"
+      hinglish: "Kya layout ko phone, tablet aur laptop sabke liye responsive banana hai?"
+    options:
+      - en: "Yes, mobile and desktop"
+        hinglish: "Haan, mobile aur desktop dono"
+      - en: "Mobile first, basic desktop"
+        hinglish: "Mobile main, desktop basic"
+      - en: "Desktop only"
+        hinglish: "Sirf desktop ke liye"
+    client_provides: false
+    glossary_terms:
+      - responsive
+
+  - id: hosting_domain
+    label: Domain name and hosting setup
+    critical: true
+    question:
+      en: "Do you already have a domain name and hosting account?"
+      hinglish: "Kya aapke paas pehle se domain name aur hosting hai?"
+    options:
+      - en: "I own both already"
+        hinglish: "Dono mere paas hain"
+      - en: "Have domain, need hosting"
+        hinglish: "Domain hai, hosting chahiye"
+      - en: "Need help buying both"
+        hinglish: "Dono lene mein help chahiye"
+    client_provides: true
+    glossary_terms:
+      - domain
+      - hosting
+
+  - id: cms_admin
+    label: Self-editing or content management
+    critical: false
+    question:
+      en: "Do you want a CMS so you can edit text or prices yourself later?"
+      hinglish: "Kya aapko ek CMS chahiye jisse aap baad mein khud text ya price edit kar sakein?"
+    options:
+      - en: "Yes, easy self-editing needed"
+        hinglish: "Haan, khud edit karne ki suvidha chahiye"
+      - en: "No, freelancer updates later"
+        hinglish: "Nahi, baad mein freelancer update karega"
+      - en: "Only product or blog editing"
+        hinglish: "Sirf products ya blog edit karne hain"
+    client_provides: false
+    glossary_terms:
+      - cms
+
+  - id: integrations
+    label: Payments, maps, or external tools
+    critical: false
+    question:
+      en: "Do you need any payment gateway or external API connected?"
+      hinglish: "Kya aapko payment gateway ya koi external API connect karwani hai?"
+    options:
+      - en: "No external connections needed"
+        hinglish: "Koi external connection nahi chahiye"
+      - en: "Razorpay or UPI payment gateway"
+        hinglish: "Razorpay ya UPI payment gateway"
+      - en: "WhatsApp, sheets, or CRM sync"
+        hinglish: "WhatsApp, sheets ya CRM sync"
+      - en: "Custom API integration"
+        hinglish: "Custom API integration chahiye"
+    client_provides: true
+    glossary_terms:
+      - api
+
+  - id: revisions
+    label: Included change rounds
+    critical: false
+    question:
+      en: "How many revision rounds do you expect after the first draft?"
+      hinglish: "First draft dikhane ke baad aapko kitne revision rounds chahiye?"
+    options:
+      - en: "1 revision round"
+        hinglish: "1 revision round"
+      - en: "2 revision rounds"
+        hinglish: "2 revision rounds"
+      - en: "3 revision rounds"
+        hinglish: "3 revision rounds"
+    client_provides: false
+    glossary_terms:
+      - revision
+
+  - id: deadline
+    label: Target launch date and flexibility
+    critical: true
+    question:
+      en: "When do you need this live, and is that date fixed?"
+      hinglish: "Aapko yeh kab tak live chahiye, aur kya yeh date fixed hai?"
+    options:
+      - en: "Fixed date for an event or launch"
+        hinglish: "Event ya launch ke liye fixed date hai"
+      - en: "Within 2 weeks, somewhat flexible"
+        hinglish: "2 hafte mein, thodi flexible hai"
+      - en: "Within 1 month, flexible"
+        hinglish: "1 mahine mein, flexible hai"
+    client_provides: true
+    glossary_terms: []

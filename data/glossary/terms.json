@@ -1,0 +1,182 @@
+{
+  "responsive": {
+    "en": {
+      "term": "Responsive",
+      "meaning": "A layout that automatically adjusts to look clean on phones, tablets, and laptops.",
+      "example": "A menu bar that turns into a mobile button on a 375px phone screen."
+    },
+    "hinglish": {
+      "term": "Responsive",
+      "meaning": "Aisi design jo phone, tablet aur laptop har screen size par sahi se adjust ho jaye.",
+      "example": "Phone kholne par menu chhote button mein badal jaye aur text kata na dikhe."
+    }
+  },
+  "hosting": {
+    "en": {
+      "term": "Hosting",
+      "meaning": "The online server space where your website files live so visitors can open them anytime.",
+      "example": "Renting space on Hostinger or Vercel so your site stays online 24 hours."
+    },
+    "hinglish": {
+      "term": "Hosting",
+      "meaning": "Woh online server jagah jahan aapki website ki files rakhi jaati hain taaki sab usse khol sakein.",
+      "example": "Hostinger ya Vercel par space lena jisse aapki website din-raat chalti rahe."
+    }
+  },
+  "domain": {
+    "en": {
+      "term": "Domain",
+      "meaning": "The web address people type into a browser to open your website.",
+      "example": "A name like mybakery.in bought from GoDaddy or Namecheap."
+    },
+    "hinglish": {
+      "term": "Domain",
+      "meaning": "Woh website address jo log browser mein likhkar aapki site kholte hain.",
+      "example": "Jaise mybakery.in naam jo aap GoDaddy se kharidte hain."
+    }
+  },
+  "cms": {
+    "en": {
+      "term": "CMS",
+      "meaning": "An easy admin dashboard where you can update text, photos, or prices without coding.",
+      "example": "Changing a product price in WordPress without calling the developer."
+    },
+    "hinglish": {
+      "term": "CMS",
+      "meaning": "Ek aasaan admin dashboard jahan se aap bina coding ke text, photos ya price badal sakte hain.",
+      "example": "WordPress mein khud jaakar naye product ki photo aur rate update karna."
+    }
+  },
+  "seo": {
+    "en": {
+      "term": "SEO",
+      "meaning": "Setting up page titles, descriptions, and keywords so Google can find your pages easily.",
+      "example": "Adding 'cake shop in Pune' to the home page title and description."
+    },
+    "hinglish": {
+      "term": "SEO",
+      "meaning": "Website ke titles aur keywords ko sahi tarah likhna taaki Google search mein aapka naam aaye.",
+      "example": "Home page title mein 'cake shop in Pune' likhna taaki log search karke pahunch sakein."
+    }
+  },
+  "wireframe": {
+    "en": {
+      "term": "Wireframe",
+      "meaning": "A simple black-and-white sketch showing where buttons, text, and boxes go before adding colors.",
+      "example": "A rough box layout showing the header at top and contact form at bottom."
+    },
+    "hinglish": {
+      "term": "Wireframe",
+      "meaning": "Color aur photos daalne se pehle ek simple sketch jo batata hai ki page par kaunsi cheez kahan hogi.",
+      "example": "Ek rough layout jisme upar menu aur neeche contact form ka box dikhaya gaya ho."
+    }
+  },
+  "api": {
+    "en": {
+      "term": "API",
+      "meaning": "A bridge that lets your app or website send and receive data with another service automatically.",
+      "example": "Connecting your checkout button to Razorpay so payments update automatically."
+    },
+    "hinglish": {
+      "term": "API",
+      "meaning": "Ek bridge jo aapki website ya app ko doosre software ya payment app se jodne ka kaam karta hai.",
+      "example": "Website ke order button ko Razorpay se jodna taaki payment status apne aap update ho."
+    }
+  },
+  "backup": {
+    "en": {
+      "term": "Backup",
+      "meaning": "A saved safety copy of your website files and database so work can be restored if anything breaks.",
+      "example": "A weekly ZIP copy of your site stored in Google Drive."
+    },
+    "hinglish": {
+      "term": "Backup",
+      "meaning": "Website ki files aur data ki ek safety copy taaki kuch kharab hone par sab wapas aa sake.",
+      "example": "Har hafte website ki copy Google Drive mein save rakhna."
+    }
+  },
+  "ssl": {
+    "en": {
+      "term": "SSL",
+      "meaning": "The security lock in the browser address bar (https) that protects visitor data in transit.",
+      "example": "Showing https://mybakery.in with a padlock instead of a 'Not secure' warning."
+    },
+    "hinglish": {
+      "term": "SSL",
+      "meaning": "Browser mein dikhne wala security lock (https) jo visitors ke data ko safe rakhta hai.",
+      "example": "Browser mein 'Not secure' ki jagah https://mybakery.in ke saath lock icon dikhna."
+    }
+  },
+  "landing_page": {
+    "en": {
+      "term": "Landing page",
+      "meaning": "One focused web page built to explain an offer and get visitors to fill a form or click.",
+      "example": "A single page for a Diwali sale with an enquiry button."
+    },
+    "hinglish": {
+      "term": "Landing page",
+      "meaning": "Ek single focused page jo kisi khaas offer ko samjhakar visitor se form bharwane ya call karwane ke liye banta hai.",
+      "example": "Diwali sale ke liye ek single page jisme offer aur enquiry button ho."
+    }
+  },
+  "plugin": {
+    "en": {
+      "term": "Plugin",
+      "meaning": "A ready-made add-on installed in a website tool like WordPress to add a feature quickly.",
+      "example": "Installing a WhatsApp chat plugin instead of coding a chat widget from scratch."
+    },
+    "hinglish": {
+      "term": "Plugin",
+      "meaning": "Ek ready-made add-on jo WordPress jaise tool mein bina nayi coding kiye naya feature jod deta hai.",
+      "example": "Site par WhatsApp button lagane ke liye ek ready-made plugin install karna."
+    }
+  },
+  "revision": {
+    "en": {
+      "term": "Revision",
+      "meaning": "One bundled round of requested tweaks to work that was already delivered from the brief.",
+      "example": "Collecting five small color and text changes into one email counts as one revision."
+    },
+    "hinglish": {
+      "term": "Revision",
+      "meaning": "Pehle se bane kaam mein client ke kehne par kiye jaane wale changes ka ek round.",
+      "example": "Ek baar mein 4-5 chhote text aur color changes ek saath bhejna ek revision maana jaata hai."
+    }
+  },
+  "source_file": {
+    "en": {
+      "term": "Source file",
+      "meaning": "The original editable project file that lets another designer or editor change layers later.",
+      "example": "A .fig, .ai, .psd, or .prproj file rather than only a flat PNG or MP4."
+    },
+    "hinglish": {
+      "term": "Source file",
+      "meaning": "Woh asli editable file jisse baad mein koi bhi designer ya editor text aur layers badal sakta hai.",
+      "example": "Sirf PNG ya MP4 ke bajay .fig, .ai, .psd ya editing project file dena."
+    }
+  },
+  "deliverable": {
+    "en": {
+      "term": "Deliverable",
+      "meaning": "A finished, named file or working item handed over to you at the end of a milestone.",
+      "example": "Five Instagram PNG posts and one print-ready PDF menu."
+    },
+    "hinglish": {
+      "term": "Deliverable",
+      "meaning": "Woh final tayyar file ya kaam jo milestone poora hone par aapko diya jaata hai.",
+      "example": "Paanch Instagram PNG posts aur ek print-ready PDF menu."
+    }
+  },
+  "mockup": {
+    "en": {
+      "term": "Mockup",
+      "meaning": "A preview image showing how your flat design will look on a real phone, box, or signboard.",
+      "example": "Placing your coffee pouch label onto a 3D pouch photo for preview."
+    },
+    "hinglish": {
+      "term": "Mockup",
+      "meaning": "Ek preview photo jo dikhati hai ki aapka design asli phone, box ya board par kaisa lagega.",
+      "example": "Label design ko print se pehle ek 3D coffee pouch ki photo par lagakar dikhana."
+    }
+  }
+}

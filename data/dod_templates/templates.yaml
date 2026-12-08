@@ -1,0 +1,109 @@
+templates:
+  - id: contact_enquiry_form
+    match_keywords:
+      - contact form
+      - enquiry form
+      - lead form
+      - whatsapp form
+    criteria:
+      - criterion: "The enquiry form collects at least 3 fields (name, phone or email, and message — suggested default; requires client input) and validates empty required fields."
+        how_to_test: "Submit the form with blank required fields and confirm an error shows; submit valid data and confirm success within 1 attempt (yes/no)."
+      - criterion: "Every submitted enquiry reaches the client's designated email or WhatsApp destination within 60 seconds (suggested default; requires client input)."
+        how_to_test: "Send 1 test enquiry and verify the confirmation screen and notification arrive within 60 seconds."
+
+  - id: website_responsive_pages
+    match_keywords:
+      - website
+      - landing page
+      - web page
+      - responsive
+      - home page
+    criteria:
+      - criterion: "All agreed named pages (for example Home, Menu, Contact — exact page list requires client input) load with HTTP 200 and zero broken images or links."
+        how_to_test: "Open each named page and click every navigation link once to verify no 404 or broken image icon appears (yes/no)."
+      - criterion: "Every page renders without horizontal scrolling at 375px mobile width and 1280px desktop width (suggested viewport targets; requires client input)."
+        how_to_test: "Open browser DevTools at 375px and 1280px widths and check whether horizontal scrollbar appears (yes/no)."
+
+  - id: ecommerce_checkout
+    match_keywords:
+      - ecommerce
+      - e-commerce
+      - online store
+      - checkout
+      - cart
+      - razorpay
+      - payment
+    criteria:
+      - criterion: "Customers can add 1 or more products to the cart, adjust item quantity, and see the updated subtotal accurately."
+        how_to_test: "Add 2 items, change quantity from 1 to 2, and confirm the cart total equals unit price times 2 (yes/no)."
+      - criterion: "A test payment completes in test mode and creates 1 order record with a matching transaction reference."
+        how_to_test: "Run 1 test payment using gateway test credentials and confirm 1 paid order appears in the admin or confirmation view (yes/no)."
+
+  - id: logo_brand_design
+    match_keywords:
+      - logo
+      - brand kit
+      - branding
+      - visiting card
+      - menu design
+      - flyer
+      - poster
+    criteria:
+      - criterion: "Deliver the named export files: transparent PNG (minimum 2000px wide — suggested size; requires client input), print-ready PDF, and 1 agreed editable source file (such as SVG, AI, or Figma)."
+        how_to_test: "Open each delivered file and check pixel width >= 2000px and editable layers or vector paths (yes/no)."
+      - criterion: "All headings, phone numbers, and brand colors match the client-approved copy sheet with zero spelling errors."
+        how_to_test: "Compare every text string in the exported PDF against the approved copy sheet word for word (yes/no)."
+
+  - id: social_media_posts
+    match_keywords:
+      - instagram
+      - social media
+      - carousel
+      - post design
+      - banner
+    criteria:
+      - criterion: "Deliver the exact agreed count of posts (suggested 5 posts; count requires client input) sized at 1080x1350px or 1080x1080px PNG/JPG."
+        how_to_test: "Count the delivered image files and inspect file dimensions in properties (yes/no)."
+      - criterion: "Each post includes the approved caption text in a shared Google Doc or text file ready to copy."
+        how_to_test: "Open the caption document and verify 1 matching caption exists per delivered graphic (yes/no)."
+
+  - id: short_video_reel
+    match_keywords:
+      - video
+      - reel
+      - reels
+      - youtube
+      - shorts
+      - editing
+    criteria:
+      - criterion: "Deliver 1 final MP4 video at 1080p resolution and 30fps or higher (suggested export settings; requires client input) matching the agreed aspect ratio (9:16 or 16:9)."
+        how_to_test: "Inspect file metadata and play the full MP4 from start to finish with audio on (yes/no)."
+      - criterion: "Final video duration stays within the agreed length window (suggested 30 to 60 seconds; duration requires client input) with synced captions and zero audio clipping."
+        how_to_test: "Check total playback duration and watch for caption timing or distortion at 100% volume (yes/no)."
+
+  - id: content_writing_seo
+    match_keywords:
+      - blog
+      - article
+      - copywriting
+      - content writing
+      - seo
+    criteria:
+      - criterion: "Deliver the agreed number of articles or pages (suggested 1 article of 800 to 1,000 words; exact count and word target requires client input) in an editable Google Doc or DOCX."
+        how_to_test: "Open the document, run Word Count, and confirm total words fall within the agreed range (yes/no)."
+      - criterion: "Every client-supplied keyword appears at least 1 time in headings or body text with zero grammar or spelling errors."
+        how_to_test: "Search each agreed keyword inside the document and run a spellcheck pass (yes/no)."
+
+  - id: data_entry_spreadsheet
+    match_keywords:
+      - data entry
+      - spreadsheet
+      - excel
+      - google sheet
+      - scraping
+      - lead list
+    criteria:
+      - criterion: "Deliver 1 completed CSV, XLSX, or Google Sheet containing the agreed columns and row count (target row count requires client input) with zero blank required fields."
+        how_to_test: "Open the sheet, check column headers, verify row count matches target, and filter required columns for blanks (yes/no)."
+      - criterion: "Duplicate rows are removed so 100% of primary keys (such as email or business name) are unique."
+        how_to_test: "Run duplicate check on the primary key column and confirm 0 duplicates remain."

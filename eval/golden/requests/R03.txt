@@ -1,0 +1,1 @@
+Build an Android delivery tracking app with 4 screens: Login, Orders list, Map view, and Profile. Customers should log in with OTP and mark deliveries complete. We will share logo and API docs next week.
