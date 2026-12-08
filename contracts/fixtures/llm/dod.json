@@ -1,0 +1,7 @@
+{
+  "criteria": [
+    {"criterion": "Home page loads in under 3 seconds on a 4G phone", "how_to_test": "Open the home page on a 4G phone and time it; pass or fail", "measurable": true, "needs_input": true, "suggested_value": "3 seconds"},
+    {"criterion": "Contact form sends an email to the owner", "how_to_test": "Submit the form and check the owner's inbox; yes or no", "measurable": true, "needs_input": false, "suggested_value": null},
+    {"criterion": "Menu page shows at least 5 items", "how_to_test": "Open the menu page and count the items", "measurable": true, "needs_input": true, "suggested_value": "5 items"}
+  ]
+}
