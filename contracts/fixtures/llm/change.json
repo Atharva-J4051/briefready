@@ -1,0 +1,6 @@
+{
+  "asks": [
+    {"ask_text": "Add an online payment option", "label": "new", "matched_requirement_id": null, "reason": "Payments are not in the approved brief.", "quote": "add online payment"},
+    {"ask_text": "Is the contact page ready?", "label": "clarification", "matched_requirement_id": null, "reason": "The client only asks a question.", "quote": "is the contact page ready"}
+  ]
+}
