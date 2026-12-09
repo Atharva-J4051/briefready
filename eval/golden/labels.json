@@ -1,0 +1,141 @@
+{
+  "R01": {
+    "work_type": "website",
+    "source": "synthetic",
+    "language": "en",
+    "expected_missing": [
+      "pages",
+      "content_ready",
+      "hosting_domain",
+      "deadline"
+    ],
+    "expected_requirements": [
+      "Build a bakery website inspired by Zomato styling",
+      "Allow customers to submit an enquiry"
+    ]
+  },
+  "R02": {
+    "work_type": "website",
+    "source": "synthetic",
+    "language": "hinglish",
+    "expected_missing": [
+      "core_features",
+      "content_ready"
+    ],
+    "expected_requirements": [
+      "Build a coaching institute website with Home, Courses, Results, and Contact pages",
+      "Launch on a fixed deadline of the 15th of next month for admissions",
+      "Deploy using the client's existing GoDaddy domain and hosting"
+    ]
+  },
+  "R03": {
+    "work_type": "app",
+    "source": "synthetic",
+    "language": "en",
+    "expected_missing": [
+      "hosting_domain",
+      "deadline"
+    ],
+    "expected_requirements": [
+      "Build an Android delivery tracking app with Login, Orders list, Map view, and Profile screens",
+      "Support customer OTP login and marking deliveries complete",
+      "Integrate using client-provided logo and API documentation"
+    ]
+  },
+  "R04": {
+    "work_type": "design",
+    "source": "synthetic",
+    "language": "hinglish",
+    "expected_missing": [
+      "copy_text",
+      "deadline"
+    ],
+    "expected_requirements": [
+      "Design a new cafe logo and 2-page menu card with a minimalist Blue Tokai style",
+      "Deliver both print-ready PDF and Figma source file",
+      "Create branding from scratch as no logo or colors exist yet"
+    ]
+  },
+  "R05": {
+    "work_type": "design",
+    "source": "synthetic",
+    "language": "en",
+    "expected_missing": [
+      "deliverable_format",
+      "brand_assets",
+      "copy_text",
+      "deadline"
+    ],
+    "expected_requirements": [
+      "Design 6 Instagram carousel posts for a skincare launch"
+    ]
+  },
+  "R06": {
+    "work_type": "video",
+    "source": "synthetic",
+    "language": "en",
+    "expected_missing": [
+      "revisions"
+    ],
+    "expected_requirements": [
+      "Edit a 45-second vertical 9:16 Instagram Reel from 12 Drive raw gym clips",
+      "Add bold English captions and upbeat music",
+      "Deliver final 1080p MP4 by 20 December for New Year offer launch"
+    ]
+  },
+  "R07": {
+    "work_type": "video",
+    "source": "synthetic",
+    "language": "hinglish",
+    "expected_missing": [
+      "video_duration",
+      "raw_footage",
+      "deliverable_format",
+      "deadline"
+    ],
+    "expected_requirements": [
+      "Edit a fast-paced product promo video for YouTube"
+    ]
+  },
+  "R08": {
+    "work_type": "writing",
+    "source": "synthetic",
+    "language": "en",
+    "expected_missing": [
+      "revisions",
+      "deadline"
+    ],
+    "expected_requirements": [
+      "Write 4 SEO blog articles of roughly 1000 words each in formal English for accounting software",
+      "Incorporate client-supplied target keywords and product notes",
+      "Deliver all article drafts in Google Docs"
+    ]
+  },
+  "R09": {
+    "work_type": "social",
+    "source": "synthetic",
+    "language": "hinglish",
+    "expected_missing": [
+      "deliverable_scope",
+      "source_inputs",
+      "tone_and_audience",
+      "deadline"
+    ],
+    "expected_requirements": [
+      "Manage the boutique's Instagram handle for Diwali sale promotion"
+    ]
+  },
+  "R10": {
+    "work_type": "data_entry",
+    "source": "synthetic",
+    "language": "en",
+    "expected_missing": [
+      "revisions"
+    ],
+    "expected_requirements": [
+      "Clean and merge 3 supplier price PDFs into one Google Sheet",
+      "Include SKU, Item Name, Unit Price, and GST Rate columns",
+      "Share completed Google Sheet link before Friday 2026-12-18"
+    ]
+  }
+}

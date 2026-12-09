@@ -1,0 +1,26 @@
+{
+  "work_type": "website",
+  "client_language": "en",
+  "requirements": [
+    {
+      "text": "The client wants a modern website.",
+      "quote": "modern website",
+      "inferred": false,
+      "checklist_ids": []
+    }
+  ],
+  "ambiguous_terms": [
+    {
+      "term": "modern",
+      "reason": "The client has not defined what modern means.",
+      "severity": "medium"
+    }
+  ],
+  "references": [],
+  "deadline": {
+    "raw_phrase": "quickly",
+    "reason": null,
+    "fixed": "unknown"
+  },
+  "budget_mention": null
+}

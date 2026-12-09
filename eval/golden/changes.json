@@ -1,0 +1,227 @@
+[
+  {
+    "id": "C01",
+    "approved_items": [
+      {
+        "id": 1,
+        "text": "Build Home, Menu, and Contact pages",
+        "dod": ["All 3 pages load with HTTP 200 and zero broken links"]
+      },
+      {
+        "id": 2,
+        "text": "Add customer enquiry form sending submissions to owner email",
+        "dod": ["Test enquiry reaches owner email within 60 seconds"]
+      }
+    ],
+    "message": "Please make sure the Contact page includes the enquiry form so customers can message us.",
+    "expected_label": "in_scope",
+    "expected_matched_id": 2
+  },
+  {
+    "id": "C02",
+    "approved_items": [
+      {
+        "id": 1,
+        "text": "Build Home, Menu, and Contact pages",
+        "dod": ["All 3 pages load with HTTP 200 and zero broken links"]
+      },
+      {
+        "id": 2,
+        "text": "Add customer enquiry form sending submissions to owner email",
+        "dod": ["Test enquiry reaches owner email within 60 seconds"]
+      }
+    ],
+    "message": "Can we also add Razorpay online checkout and a customer login account?",
+    "expected_label": "new",
+    "expected_matched_id": null
+  },
+  {
+    "id": "C03",
+    "approved_items": [
+      {
+        "id": 1,
+        "text": "Build static 3-page website with no admin login",
+        "dod": ["3 static pages deployed on Vercel"]
+      },
+      {
+        "id": 2,
+        "text": "Deliver in English only",
+        "dod": ["All visible copy reviewed in English"]
+      }
+    ],
+    "message": "Actually we want an admin CMS panel so our staff can log in and add blog posts every day.",
+    "expected_label": "contradicts",
+    "expected_matched_id": 1
+  },
+  {
+    "id": "C04",
+    "approved_items": [
+      {
+        "id": 1,
+        "text": "Design 2-page cafe menu card in print-ready PDF",
+        "dod": ["PDF exported at 300 DPI CMYK"]
+      }
+    ],
+    "message": "Just checking, will you send the final PDF by Friday evening or Saturday morning?",
+    "expected_label": "clarification",
+    "expected_matched_id": null
+  },
+  {
+    "id": "C05",
+    "approved_items": [
+      {
+        "id": 1,
+        "text": "Build Home and About pages in English",
+        "dod": ["2 pages render cleanly at 375px and 1280px"]
+      }
+    ],
+    "message": "Bhai ek Hindi version bhi rakhna aur WhatsApp button bhi daal do 🙏",
+    "expected_label": "new",
+    "expected_matched_id": null
+  },
+  {
+    "id": "C06",
+    "approved_items": [
+      {
+        "id": 1,
+        "text": "Edit one 45-second vertical 9:16 Instagram Reel",
+        "dod": ["Deliver 1080x1920 MP4 under 60 seconds"]
+      },
+      {
+        "id": 2,
+        "text": "Add English captions on screen",
+        "dod": ["All spoken lines have synced English captions"]
+      }
+    ],
+    "message": "Video vertical nahi chahiye, ab isko horizontal 16:9 YouTube format mein bana do.",
+    "expected_label": "contradicts",
+    "expected_matched_id": 1
+  },
+  {
+    "id": "C07",
+    "approved_items": [
+      {
+        "id": 1,
+        "text": "Edit one 45-second vertical 9:16 Instagram Reel",
+        "dod": ["Deliver 1080x1920 MP4 under 60 seconds"]
+      },
+      {
+        "id": 2,
+        "text": "Add English captions on screen",
+        "dod": ["All spoken lines have synced English captions"]
+      }
+    ],
+    "message": "On the captions, please use white bold font so it stays readable.",
+    "expected_label": "in_scope",
+    "expected_matched_id": 2
+  },
+  {
+    "id": "C08",
+    "approved_items": [
+      {
+        "id": 1,
+        "text": "Design logo and 5 Instagram posts",
+        "dod": ["Deliver transparent PNG logo and 5 PNG posts"]
+      }
+    ],
+    "message": "Also please make it look more premium like Zomato, maybe tweak whatever feels needed.",
+    "expected_label": "needs_review",
+    "expected_matched_id": null
+  },
+  {
+    "id": "C09",
+    "approved_items": [
+      {
+        "id": 1,
+        "text": "Write 4 SEO blog articles of 1000 words each",
+        "dod": ["4 Google Docs files with 950-1050 words each"]
+      }
+    ],
+    "message": "How do I open the Google Doc link with edit permissions?",
+    "expected_label": "clarification",
+    "expected_matched_id": null
+  },
+  {
+    "id": "C10",
+    "approved_items": [
+      {
+        "id": 1,
+        "text": "Write 4 SEO blog articles of 1000 words each",
+        "dod": ["4 Google Docs files with 950-1050 words each"]
+      }
+    ],
+    "message": "4 blogs ke saath 10 LinkedIn posts bhi likh doge kya is week?",
+    "expected_label": "new",
+    "expected_matched_id": null
+  },
+  {
+    "id": "C11",
+    "approved_items": [
+      {
+        "id": 1,
+        "text": "Deliver PNG and PDF logo files only (no editable source file)",
+        "dod": ["Deliver 2000px PNG and print-ready PDF"]
+      }
+    ],
+    "message": "Please also include the editable Adobe Illustrator .ai source file with layers.",
+    "expected_label": "contradicts",
+    "expected_matched_id": 1
+  },
+  {
+    "id": "C12",
+    "approved_items": [
+      {
+        "id": 1,
+        "text": "Clean and merge 3 supplier PDFs into one Google Sheet",
+        "dod": ["1 Google Sheet with 0 duplicate SKU rows"]
+      }
+    ],
+    "message": "One small detail: please sort the sheet rows alphabetically by Item Name.",
+    "expected_label": "in_scope",
+    "expected_matched_id": 1
+  },
+  {
+    "id": "C13",
+    "approved_items": [
+      {
+        "id": 1,
+        "text": "Build coaching institute website with Home, Courses, Results, and Contact pages",
+        "dod": ["All 4 pages load with HTTP 200"]
+      }
+    ],
+    "message": "Do we need to renew GoDaddy SSL separately or is it already active on our hosting?",
+    "expected_label": "clarification",
+    "expected_matched_id": null
+  },
+  {
+    "id": "C14",
+    "approved_items": [
+      {
+        "id": 1,
+        "text": "Build Android delivery app with Login, Orders, Map, and Profile screens",
+        "dod": ["All 4 screens pass manual walkthrough"]
+      },
+      {
+        "id": 2,
+        "text": "Support OTP login for customers",
+        "dod": ["Customer receives OTP and signs in within 30 seconds"]
+      }
+    ],
+    "message": "Can we also build an iOS iPhone app and a web admin portal?",
+    "expected_label": "new",
+    "expected_matched_id": null
+  },
+  {
+    "id": "C15",
+    "approved_items": [
+      {
+        "id": 1,
+        "text": "Design 6 Instagram carousel posts for skincare launch",
+        "dod": ["6 carousels delivered in 1080x1350 PNG format"]
+      }
+    ],
+    "message": "Last waale point mein thoda change kar dena jaise call par baat hui thi 👍",
+    "expected_label": "needs_review",
+    "expected_matched_id": null
+  }
+]

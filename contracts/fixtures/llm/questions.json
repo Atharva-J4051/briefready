@@ -1,0 +1,26 @@
+{
+  "questions": [
+    {
+      "topic_id": "hosting_domain",
+      "text": {"en": "Do you already have a domain name?", "hinglish": "Kya aapke paas domain name already hai?"},
+      "options": [
+        {"en": "Yes, I have one", "hinglish": "Haan, hai"},
+        {"en": "No, please buy one", "hinglish": "Nahi, aap le lo"},
+        {"en": "Need help choosing", "hinglish": "Choose karne mein help chahiye"}
+      ],
+      "why_it_matters": {"en": "We need it to put your site online.", "hinglish": "Site online daalne ke liye ye chahiye."},
+      "glossary_terms": ["domain"]
+    },
+    {
+      "topic_id": "content_ready",
+      "text": {"en": "Is your text and photos ready?", "hinglish": "Kya aapka text aur photos ready hain?"},
+      "options": [
+        {"en": "Yes, all ready", "hinglish": "Haan, sab ready hai"},
+        {"en": "Some are ready", "hinglish": "Kuch ready hai"},
+        {"en": "No, need help", "hinglish": "Nahi, help chahiye"}
+      ],
+      "why_it_matters": {"en": "Missing content delays the project.", "hinglish": "Content na ho toh kaam late hota hai."},
+      "glossary_terms": []
+    }
+  ]
+}
