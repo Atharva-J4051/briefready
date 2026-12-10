@@ -246,7 +246,7 @@ function FlagRow({
   const tone = flag.severity === "high" ? "red" : flag.severity === "medium" ? "amber" : "gray";
 
   return (
-    <div className="space-y-2 rounded-lg border border-slate-200 bg-white p-3">
+    <div className="liquid-glass-subtle space-y-2 rounded-2xl p-3.5">
       <div className="flex flex-wrap items-center gap-2">
         <Badge tone={tone}>{SEVERITY_LABEL[flag.severity]}</Badge>
         <Badge tone="indigo">{flag.kind}</Badge>
@@ -256,7 +256,7 @@ function FlagRow({
       </div>
       <p className="text-sm text-slate-800">{flag.reason}</p>
       {ctx ? (
-        <p className="whitespace-pre-wrap rounded bg-slate-50 p-2 text-xs text-slate-700">
+        <p className="whitespace-pre-wrap rounded-xl border border-white/50 bg-white/35 p-2.5 text-xs text-slate-700 backdrop-blur-sm">
           {ctx.before}
           <mark className="rounded bg-yellow-200 px-0.5">{ctx.match}</mark>
           {ctx.after}

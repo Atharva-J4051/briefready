@@ -54,6 +54,7 @@ export interface Project {
   revisions_included: number;
   approver_name: string | null;
   payment_terms: PaymentTerms | null;
+  deleted_at: string | null;
   created_at: string;
 }
 

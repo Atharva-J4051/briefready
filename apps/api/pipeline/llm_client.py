@@ -3,6 +3,7 @@ import os
 import json
 import time
 import hashlib
+import tempfile
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -12,8 +13,9 @@ from google.genai import types
 
 load_dotenv()
 
-ROOT_DIR = Path(__file__).resolve().parents[3]
-CACHE_DIR = ROOT_DIR / ".llm_cache"
+_here = Path(__file__).resolve()
+ROOT_DIR = _here.parents[1] if (_here.parents[1] / "contracts").exists() else _here.parents[3]
+CACHE_DIR = Path(tempfile.gettempdir()) / ".llm_cache" if os.getenv("VERCEL") else ROOT_DIR / ".llm_cache"
 FIXTURE_DIR = ROOT_DIR / "contracts" / "fixtures" / "llm"
 
 
@@ -167,8 +169,11 @@ class LLMClient:
             try:
                 result = self._parse_json(reply)
 
-                CACHE_DIR.mkdir(parents=True, exist_ok=True)
-                cache_path.write_text(reply, encoding="utf-8")
+                try:
+                    CACHE_DIR.mkdir(parents=True, exist_ok=True)
+                    cache_path.write_text(reply, encoding="utf-8")
+                except OSError:
+                    pass
 
                 return result
 
@@ -223,8 +228,11 @@ class LLMClient:
             system, user, model, max_tokens, project_id
         )
 
-        CACHE_DIR.mkdir(parents=True, exist_ok=True)
-        cache_path.write_text(reply, encoding="utf-8")
+        try:
+            CACHE_DIR.mkdir(parents=True, exist_ok=True)
+            cache_path.write_text(reply, encoding="utf-8")
+        except OSError:
+            pass
 
         return reply
 

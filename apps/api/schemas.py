@@ -61,6 +61,7 @@ class ProjectOut(Out):
     revisions_included: int
     approver_name: str | None
     payment_terms: PaymentTerms | None
+    deleted_at: datetime | None = None
     created_at: datetime
 
 

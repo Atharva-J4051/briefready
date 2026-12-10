@@ -5,7 +5,8 @@ import yaml
 from pipeline.types import ChecklistItem
 
 
-ROOT_DIR = Path(__file__).resolve().parents[3]
+_here = Path(__file__).resolve()
+ROOT_DIR = _here.parents[1] if (_here.parents[1] / "data").exists() else _here.parents[3]
 CHECKLIST_DIR = ROOT_DIR / "data" / "checklists"
 
 FILE_MAP = {

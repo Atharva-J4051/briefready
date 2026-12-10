@@ -23,22 +23,33 @@ export default function NavActions() {
     router.push("/login");
   }
 
+  const navLinkCls = (active: boolean) =>
+    `liquid-btn rounded-full px-3.5 py-1.5 text-sm font-medium ${
+      active
+        ? "liquid-pill-active text-slate-900"
+        : "text-slate-700 hover:bg-white/40 hover:text-slate-950"
+    }`;
+
   return (
-    <nav aria-label="Main" className="flex items-center gap-4 text-sm">
+    <nav aria-label="Main" className="flex flex-wrap items-center gap-1.5 rounded-full border border-white/55 bg-white/20 p-1 backdrop-blur-md">
       {loggedIn ? (
         <>
-          <Link href="/" className="text-slate-700 hover:text-indigo-700">
+          <Link href="/" className={navLinkCls(pathname === "/")}>
             Projects
           </Link>
-          <Link href="/projects/new" className="text-slate-700 hover:text-indigo-700">
+          <Link href="/projects/new" className={navLinkCls(pathname === "/projects/new")}>
             New project
           </Link>
-          <button type="button" onClick={logout} className="text-slate-700 hover:text-red-700">
+          <button
+            type="button"
+            onClick={logout}
+            className="liquid-btn rounded-full px-3.5 py-1.5 text-sm font-medium text-slate-600 hover:bg-red-500/10 hover:text-red-700"
+          >
             Log out
           </button>
         </>
       ) : (
-        <Link href="/login" className="text-slate-700 hover:text-indigo-700">
+        <Link href="/login" className={navLinkCls(pathname === "/login")}>
           Log in
         </Link>
       )}

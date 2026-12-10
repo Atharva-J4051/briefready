@@ -49,7 +49,7 @@ export default function SourceTab({ projectId, detail, reload, goTo }: TabProps)
         ) : (
           <ul className="space-y-3">
             {sources.map((s) => (
-              <li key={s.id} className="rounded-md border border-slate-200 p-3">
+              <li key={s.id} className="liquid-glass-subtle rounded-2xl p-3.5">
                 <div className="flex flex-wrap items-center gap-2 text-sm">
                   <Badge tone="indigo">{KIND_LABEL[s.kind]}</Badge>
                   <span className="text-slate-600">{formatDateTime(s.created_at)}</span>
@@ -59,7 +59,7 @@ export default function SourceTab({ projectId, detail, reload, goTo }: TabProps)
                   <summary className="cursor-pointer text-sm text-indigo-700">
                     Show the saved text (private details hidden)
                   </summary>
-                  <pre className="mt-2 max-h-64 overflow-auto whitespace-pre-wrap rounded bg-slate-50 p-2 text-xs text-slate-800">
+                  <pre className="mt-2 max-h-64 overflow-auto whitespace-pre-wrap rounded-xl border border-white/55 bg-white/35 p-2.5 text-xs text-slate-800 backdrop-blur-sm">
                     {s.redacted_text}
                   </pre>
                 </details>

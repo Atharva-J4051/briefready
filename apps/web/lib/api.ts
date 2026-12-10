@@ -271,8 +271,11 @@ export const api = {
   // Projects
   createProject: (body: ProjectCreate) => post<Project>("/projects", body),
   listProjects: () => get<Project[]>("/projects"),
+  listBinProjects: () => get<Project[]>("/projects/bin"),
   getProject: (id: number) => get<ProjectDetail>(`/projects/${id}`),
   updateProject: (id: number, body: ProjectPatch) => patch<Project>(`/projects/${id}`, body),
+  moveToBin: (id: number) => post<Project>(`/projects/${id}/bin`),
+  restoreProject: (id: number) => post<Project>(`/projects/${id}/restore`),
   deleteProject: (id: number) => del(`/projects/${id}`),
 
   // Inputs and sources

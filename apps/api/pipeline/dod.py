@@ -11,7 +11,8 @@ from pipeline.prompt_loader import load_prompt
 from pipeline.llm_client import get_llm_client
 
 
-ROOT_DIR = Path(__file__).resolve().parents[3]
+_here = Path(__file__).resolve()
+ROOT_DIR = _here.parents[1] if (_here.parents[1] / "data").exists() else _here.parents[3]
 TEMPLATE_FILE = ROOT_DIR / "data" / "dod_templates" / "templates.yaml"
 
 FALLBACK = DodCriterionOut(

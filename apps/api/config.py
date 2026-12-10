@@ -1,4 +1,6 @@
 import os
+import tempfile
+from pathlib import Path
 
 from dotenv import load_dotenv
 
@@ -12,8 +14,10 @@ class Settings:
     def __init__(self) -> None:
         self.ENV: str = os.getenv("ENV", "dev")
 
-        # Database address (SQLite file by default)
-        _db_url = os.getenv("DATABASE_URL", "sqlite:///./briefready.db")
+        # Database address (SQLite file by default; use temp dir on Vercel if no DB env var is set)
+        _vercel_db = f"sqlite:///{(Path(tempfile.gettempdir()) / 'briefready.db').as_posix()}"
+        _default_db = _vercel_db if os.getenv("VERCEL") else "sqlite:///./briefready.db"
+        _db_url = os.getenv("DATABASE_URL") or os.getenv("POSTGRES_URL") or _default_db
         self.DATABASE_URL: str = "postgresql://" + _db_url[len("postgres://"):] if _db_url.startswith("postgres://") else _db_url
 
         # The JWT secret signs login tokens. Only dev may use the fallback.

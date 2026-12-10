@@ -30,7 +30,7 @@ export default function EvidenceView({
   }
 
   return (
-    <div className="rounded-md border border-slate-200 bg-slate-50 p-2 text-sm">
+    <div className="liquid-glass-subtle rounded-xl p-2.5 text-sm">
       <div className="mb-1">
         <Badge tone={evidence.match_type === "exact" ? "green" : "blue"}>
           {evidence.match_type === "exact" ? "Exact match" : "Approximate match"}

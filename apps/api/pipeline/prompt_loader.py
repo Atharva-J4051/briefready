@@ -2,7 +2,8 @@
 from pathlib import Path
 import re
 
-ROOT_DIR = Path(__file__).resolve().parents[3]
+_here = Path(__file__).resolve()
+ROOT_DIR = _here.parents[1] if (_here.parents[1] / "prompts").exists() else _here.parents[3]
 
 
 def load_prompt(name: str, version: str, **values) -> tuple[str, str]:

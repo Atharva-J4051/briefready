@@ -1,6 +1,6 @@
 from typing import Iterator
 
-from sqlalchemy import create_engine, event
+from sqlalchemy import create_engine, event, inspect, text
 from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
 
 from config import settings
@@ -44,3 +44,8 @@ def init_db() -> None:
     import models  # noqa: F401  (importing registers the tables on Base)
 
     Base.metadata.create_all(bind=engine)
+    # Add columns introduced after initial table creation on existing databases.
+    cols = {col["name"] for col in inspect(engine).get_columns("projects")}
+    if "deleted_at" not in cols:
+        with engine.begin() as conn:
+            conn.execute(text("ALTER TABLE projects ADD COLUMN deleted_at TIMESTAMP"))

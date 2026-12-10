@@ -7,7 +7,7 @@ import { api, isApiError } from "@/lib/api";
 import { useRequireAuth } from "@/lib/hooks";
 import { languageLabel, workTypeLabel } from "@/lib/labels";
 import type { ProjectDetail } from "@/lib/types";
-import { Badge, Button, Empty, ErrorBox, Loading } from "../ui";
+import { Badge, Button, Empty, ErrorBox, Loading, Notice } from "../ui";
 import type { TabId, TabProps } from "./types";
 import SourceTab from "./SourceTab";
 import AnalysisTab from "./AnalysisTab";
@@ -55,6 +55,9 @@ export default function Workspace({ projectId }: { projectId: number }) {
   const router = useRouter();
   const [detail, setDetail] = useState<ProjectDetail | null>(null);
   const [error, setError] = useState<unknown>(null);
+  const [actionBusy, setActionBusy] = useState(false);
+  const [confirmPurge, setConfirmPurge] = useState(false);
+  const [lockedHint, setLockedHint] = useState<string | null>(null);
   const [tab, setTab] = useState<TabId>("source");
 
   const validId = Number.isInteger(projectId) && projectId > 0;
@@ -96,10 +99,46 @@ export default function Workspace({ projectId }: { projectId: number }) {
   }, []);
 
   const goTo = useCallback((next: TabId) => {
+    setLockedHint(null);
     setTab(next);
     window.history.replaceState(null, "", `#${next}`);
     window.scrollTo({ top: 0 });
   }, []);
+
+  async function moveToBin() {
+    setActionBusy(true);
+    try {
+      await api.moveToBin(projectId);
+      router.push("/");
+    } catch (err) {
+      if (!handleError(err)) setError(err);
+      setActionBusy(false);
+    }
+  }
+
+  async function restoreFromBin() {
+    setActionBusy(true);
+    try {
+      await api.restoreProject(projectId);
+      setConfirmPurge(false);
+      await load();
+    } catch (err) {
+      if (!handleError(err)) setError(err);
+    } finally {
+      setActionBusy(false);
+    }
+  }
+
+  async function deleteForever() {
+    setActionBusy(true);
+    try {
+      await api.deleteProject(projectId);
+      router.push("/");
+    } catch (err) {
+      if (!handleError(err)) setError(err);
+      setActionBusy(false);
+    }
+  }
 
   if (!validId) return <Empty>We could not find that project.</Empty>;
   if (!ready) return <Loading />;
@@ -144,23 +183,67 @@ export default function Workspace({ projectId }: { projectId: number }) {
   }
 
   return (
-    <div className="space-y-4">
-      <div>
-        <h1 className="text-2xl font-semibold">{p.name}</h1>
-        <div className="mt-2 flex flex-wrap gap-2">
-          <Badge tone="indigo">{workTypeLabel(p.work_type)}</Badge>
-          <Badge>{languageLabel(p.language)}</Badge>
-          {detail.approved_version_number !== null ? (
-            <Badge tone="green">Approved version {detail.approved_version_number}</Badge>
-          ) : detail.latest_version ? (
-            <Badge tone="amber">Version {detail.latest_version.number} awaiting approval</Badge>
-          ) : (
-            <Badge>No version yet</Badge>
-          )}
+    <div className="space-y-5">
+      {p.deleted_at ? (
+        <Notice tone="warning">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <span>This project is currently in the bin. Restore it to resume work, or delete it forever.</span>
+            <div className="flex flex-wrap items-center gap-2">
+              <Button variant="secondary" loading={actionBusy} onClick={() => void restoreFromBin()} className="px-3 py-1 text-xs">
+                Restore
+              </Button>
+              {confirmPurge ? (
+                <>
+                  <Button variant="danger" loading={actionBusy} onClick={() => void deleteForever()} className="px-3 py-1 text-xs">
+                    Confirm delete
+                  </Button>
+                  <Button variant="secondary" disabled={actionBusy} onClick={() => setConfirmPurge(false)} className="px-3 py-1 text-xs">
+                    Cancel
+                  </Button>
+                </>
+              ) : (
+                <Button variant="danger" disabled={actionBusy} onClick={() => setConfirmPurge(true)} className="px-3 py-1 text-xs">
+                  Delete forever
+                </Button>
+              )}
+            </div>
+          </div>
+        </Notice>
+      ) : null}
+
+      <div className="liquid-glass glass-enter flex flex-wrap items-start justify-between gap-4 rounded-3xl p-5">
+        <div>
+          <h1 className="text-2xl font-semibold tracking-tight text-slate-900">{p.name}</h1>
+          <div className="mt-2.5 flex flex-wrap gap-2">
+            <Badge tone="indigo">{workTypeLabel(p.work_type)}</Badge>
+            <Badge>{languageLabel(p.language)}</Badge>
+            {p.deleted_at ? <Badge tone="red">In bin</Badge> : null}
+            {detail.approved_version_number !== null ? (
+              <Badge tone="green">Approved version {detail.approved_version_number}</Badge>
+            ) : detail.latest_version ? (
+              <Badge tone="amber">Version {detail.latest_version.number} awaiting approval</Badge>
+            ) : (
+              <Badge>No version yet</Badge>
+            )}
+          </div>
         </div>
+        {!p.deleted_at ? (
+          <Button
+            variant="secondary"
+            loading={actionBusy}
+            onClick={() => void moveToBin()}
+            className="border-rose-200/80 text-rose-700 hover:bg-rose-500 hover:text-white"
+          >
+            Move to bin
+          </Button>
+        ) : null}
       </div>
 
-      <div role="tablist" aria-label="Project sections" className="flex gap-1 overflow-x-auto border-b border-slate-200">
+      <div
+        role="tablist"
+        aria-label="Project sections"
+        className="liquid-pill flex gap-1 overflow-x-auto rounded-2xl p-1.5"
+      >
         {TABS.map((t) => {
           const off = disabledReason(t.id, detail);
           const active = t.id === tab;
@@ -173,14 +256,18 @@ export default function Workspace({ projectId }: { projectId: number }) {
               aria-disabled={off !== null}
               title={off ?? undefined}
               onClick={() => {
-                if (off === null) goTo(t.id);
+                if (off === null) {
+                  goTo(t.id);
+                } else {
+                  setLockedHint(off);
+                }
               }}
-              className={`whitespace-nowrap border-b-2 px-3 py-2 text-sm font-medium ${
+              className={`liquid-btn whitespace-nowrap rounded-xl px-3.5 py-2 text-sm font-medium ${
                 active
-                  ? "border-indigo-600 text-indigo-700"
+                  ? "liquid-pill-active text-slate-900"
                   : off
-                    ? "cursor-not-allowed border-transparent text-slate-400"
-                    : "border-transparent text-slate-700 hover:text-indigo-700"
+                    ? "cursor-not-allowed text-slate-500/70 hover:bg-white/20"
+                    : "text-slate-700 hover:bg-white/40 hover:text-slate-950"
               }`}
             >
               {t.label}
@@ -188,6 +275,8 @@ export default function Workspace({ projectId }: { projectId: number }) {
           );
         })}
       </div>
+
+      {lockedHint ? <Notice tone="info">{lockedHint}</Notice> : null}
 
       <div role="tabpanel">{body}</div>
     </div>

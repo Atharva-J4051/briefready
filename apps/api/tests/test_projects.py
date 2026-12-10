@@ -165,6 +165,38 @@ def test_delete_project(client, admin_headers):
     assert client.get("/projects", headers=admin_headers).json() == []
 
 
+def test_bin_restore_and_permanent_delete(client, admin_headers, other_headers):
+    project = create_project(client, admin_headers, "Dumped project")
+    pid = project["id"]
+    assert project["deleted_at"] is None
+
+    # Move to bin removes it from /projects and shows it in /projects/bin
+    binned = client.post(f"/projects/{pid}/bin", headers=admin_headers)
+    assert binned.status_code == 200
+    assert binned.json()["deleted_at"] is not None
+    assert client.get("/projects", headers=admin_headers).json() == []
+    bin_items = client.get("/projects/bin", headers=admin_headers).json()
+    assert [p["id"] for p in bin_items] == [pid]
+
+    # Other users cannot see it in their bin or restore/bin it
+    assert client.get("/projects/bin", headers=other_headers).json() == []
+    assert client.post(f"/projects/{pid}/restore", headers=other_headers).status_code == 404
+    assert client.post(f"/projects/{pid}/bin", headers=other_headers).status_code == 404
+
+    # Restore moves it back to /projects
+    restored = client.post(f"/projects/{pid}/restore", headers=admin_headers)
+    assert restored.status_code == 200
+    assert restored.json()["deleted_at"] is None
+    assert [p["id"] for p in client.get("/projects", headers=admin_headers).json()] == [pid]
+    assert client.get("/projects/bin", headers=admin_headers).json() == []
+
+    # Dump again, then permanently delete from bin
+    assert client.post(f"/projects/{pid}/bin", headers=admin_headers).status_code == 200
+    assert client.delete(f"/projects/{pid}", headers=admin_headers).status_code == 204
+    assert client.get("/projects/bin", headers=admin_headers).json() == []
+    assert client.get(f"/projects/{pid}", headers=admin_headers).status_code == 404
+
+
 # ---------- Users cannot see each other's projects ----------
 def test_other_user_gets_404(client, admin_headers, other_headers):
     project = create_project(client, admin_headers)

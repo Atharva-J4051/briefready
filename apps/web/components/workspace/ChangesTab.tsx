@@ -193,7 +193,7 @@ function ChangeCard({
   }
 
   return (
-    <article className="space-y-3 rounded-lg border border-slate-200 bg-white p-4">
+    <article className="liquid-glass-subtle space-y-3 rounded-2xl p-4">
       <div className="flex flex-wrap items-center gap-2">
         <Badge tone={LABEL_TONE[change.label]}>{CHANGE_LABEL[change.label]}</Badge>
         <Badge tone={change.status === "open" ? "indigo" : "gray"}>

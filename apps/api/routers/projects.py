@@ -6,7 +6,7 @@ from auth import get_current_user
 from db import get_db
 from deps import get_owned_project
 from errors import DomainError
-from models import Project, User
+from models import Project, User, utcnow
 from schemas import (
     ClientLinkSummary,
     FlagOut,
@@ -77,9 +77,25 @@ def list_projects(
     db: Session = Depends(get_db),
     user: User = Depends(get_current_user),
 ) -> list[Project]:
-    """List only this user's projects, newest first."""
+    """List only this user's active projects, newest first."""
     statement = (
-        select(Project).where(Project.user_id == user.id).order_by(Project.created_at.desc(), Project.id.desc())
+        select(Project)
+        .where(Project.user_id == user.id, Project.deleted_at.is_(None))
+        .order_by(Project.created_at.desc(), Project.id.desc())
+    )
+    return list(db.scalars(statement))
+
+
+@router.get("/projects/bin", response_model=list[ProjectOut])
+def list_bin_projects(
+    db: Session = Depends(get_db),
+    user: User = Depends(get_current_user),
+) -> list[Project]:
+    """List only this user's binned projects, most recently binned first."""
+    statement = (
+        select(Project)
+        .where(Project.user_id == user.id, Project.deleted_at.is_not(None))
+        .order_by(Project.deleted_at.desc(), Project.id.desc())
     )
     return list(db.scalars(statement))
 
@@ -113,6 +129,36 @@ def update_project(
         setattr(project, field, value)
     db.commit()
     db.refresh(project)
+    return project
+
+
+@router.post("/projects/{project_id}/bin", response_model=ProjectOut)
+def move_project_to_bin(
+    project_id: int,
+    db: Session = Depends(get_db),
+    user: User = Depends(get_current_user),
+) -> Project:
+    """Move an owned project into the bin (soft delete)."""
+    project = get_owned_project(db, user, project_id)
+    if project.deleted_at is None:
+        project.deleted_at = utcnow()
+        db.commit()
+        db.refresh(project)
+    return project
+
+
+@router.post("/projects/{project_id}/restore", response_model=ProjectOut)
+def restore_project(
+    project_id: int,
+    db: Session = Depends(get_db),
+    user: User = Depends(get_current_user),
+) -> Project:
+    """Restore an owned project from the bin back to active projects."""
+    project = get_owned_project(db, user, project_id)
+    if project.deleted_at is not None:
+        project.deleted_at = None
+        db.commit()
+        db.refresh(project)
     return project
 
 

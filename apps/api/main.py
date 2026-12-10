@@ -1,7 +1,8 @@
 import importlib
+import threading
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 
 from config import settings
@@ -25,17 +26,38 @@ ROUTER_MODULES = [
     "changes",
 ]
 
+_db_init_lock = threading.Lock()
+_db_initialized = False
+
+
+def ensure_db_ready() -> None:
+    """Create tables and seed the admin user once per process."""
+    global _db_initialized
+    if _db_initialized:
+        return
+    with _db_init_lock:
+        if _db_initialized:
+            return
+        init_db()
+        with SessionLocal() as db:
+            seed_admin(db)
+        _db_initialized = True
+
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     """Runs once when the app starts: create tables and the admin user."""
-    init_db()
-    with SessionLocal() as db:
-        seed_admin(db)
+    ensure_db_ready()
     yield
 
 
 app = FastAPI(title="BriefReady API", lifespan=lifespan)
+
+
+@app.middleware("http")
+async def init_db_middleware(request: Request, call_next):
+    ensure_db_ready()
+    return await call_next(request)
 
 # Allow the website (for example http://localhost:3000) to call this API
 app.add_middleware(

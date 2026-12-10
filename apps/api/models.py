@@ -102,6 +102,7 @@ class Project(Base):
     revisions_included: Mapped[int] = mapped_column(Integer, default=2)
     approver_name: Mapped[str | None] = mapped_column(String(200), nullable=True)
     payment_terms: Mapped[dict | None] = mapped_column(JSON, nullable=True)
+    deleted_at: Mapped[datetime | None] = mapped_column(UTCDateTime, nullable=True, default=None, index=True)
     created_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow)
 
     user: Mapped["User"] = relationship(back_populates="projects")

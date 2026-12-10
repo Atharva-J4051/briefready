@@ -114,7 +114,7 @@ export default function BriefTab({ projectId, detail, reload, goTo }: TabProps) 
                   const link = targetLink(f);
                   const what = describeTarget(f, detail);
                   return (
-                    <li key={`${f.code}-${f.target_id}-${i}`} className="rounded bg-white p-2">
+                    <li key={`${f.code}-${f.target_id}-${i}`} className="rounded-xl border border-white/60 bg-white/45 p-2.5 backdrop-blur-sm">
                       <p>{f.message}</p>
                       {what ? <p className="mt-1 text-xs text-slate-600">{what}</p> : null}
                       <button
@@ -153,7 +153,7 @@ export default function BriefTab({ projectId, detail, reload, goTo }: TabProps) 
             ) : null}
             <Notice tone="success">
               <p className="font-medium">Send this confirmation link to {result.snapshot.project.approver_name}</p>
-              <p className="mt-1 break-all rounded bg-white p-2 font-mono text-xs text-slate-900">{confirmUrl}</p>
+              <p className="mt-1 break-all rounded-xl border border-white/60 bg-white/45 p-2.5 font-mono text-xs text-slate-900 backdrop-blur-sm">{confirmUrl}</p>
               <div className="mt-2 flex flex-wrap items-center gap-2">
                 <CopyButton text={confirmUrl} label="Copy link" />
                 <span className="text-xs">
@@ -251,7 +251,7 @@ function VersionViewer({ projectId, number }: { projectId: number; number: numbe
 
         <details>
           <summary className="cursor-pointer text-sm text-indigo-700">Plain text version</summary>
-          <pre className="mt-2 max-h-96 overflow-auto whitespace-pre-wrap rounded bg-slate-50 p-3 text-xs">
+          <pre className="mt-2 max-h-96 overflow-auto whitespace-pre-wrap rounded-xl border border-white/60 bg-white/40 p-3 text-xs backdrop-blur-sm">
             {data.brief_markdown}
           </pre>
         </details>

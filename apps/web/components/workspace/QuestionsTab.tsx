@@ -107,7 +107,7 @@ export default function QuestionsTab({ projectId, detail, reload }: TabProps) {
       {published ? (
         <Notice tone="success">
           <p className="font-medium">Send this link to the client</p>
-          <p className="mt-1 break-all rounded bg-white p-2 font-mono text-xs text-slate-900">{fullUrl}</p>
+          <p className="mt-1 break-all rounded-xl border border-white/60 bg-white/45 p-2.5 font-mono text-xs text-slate-900 backdrop-blur-sm">{fullUrl}</p>
           <div className="mt-2 flex flex-wrap items-center gap-2">
             <CopyButton text={fullUrl} label="Copy link" />
             <span className="text-xs">
