@@ -1,0 +1,121 @@
+work_type: video
+reviewed_by: null
+items:
+  - id: video_duration
+    label: Final video length
+    critical: true
+    question:
+      en: "How long should the final edited video be?"
+      hinglish: "Final edited video ki length kitni honi chahiye?"
+    options:
+      - en: "15 to 30 seconds reel"
+        hinglish: "15 se 30 seconds ki reel"
+      - en: "30 to 60 seconds promo"
+        hinglish: "30 se 60 seconds ka promo"
+      - en: "1 to 3 minutes video"
+        hinglish: "1 se 3 minute ka video"
+      - en: "Over 3 minutes long-form"
+        hinglish: "3 minute se lamba video"
+    client_provides: false
+    glossary_terms: []
+
+  - id: aspect_ratio
+    label: Orientation and target platform
+    critical: true
+    question:
+      en: "Which screen format and platform is this video meant for?"
+      hinglish: "Yeh video kis screen format aur platform ke liye banana hai?"
+    options:
+      - en: "Vertical 9:16 for Reels or Shorts"
+        hinglish: "Reels ya Shorts ke liye vertical 9:16"
+      - en: "Horizontal 16:9 for YouTube or web"
+        hinglish: "YouTube ya website ke liye horizontal 16:9"
+      - en: "Square 1:1 for feed posts"
+        hinglish: "Feed posts ke liye square 1:1"
+      - en: "Both vertical and horizontal exports"
+        hinglish: "Vertical aur horizontal dono formats"
+    client_provides: false
+    glossary_terms: []
+
+  - id: raw_footage
+    label: Raw clips, audio, and script
+    critical: true
+    question:
+      en: "Who will provide the raw video clips, music, and script?"
+      hinglish: "Raw video clips, music aur script kaun provide karega?"
+    options:
+      - en: "I will send all clips and script"
+        hinglish: "Main saari clips aur script bhejunga"
+      - en: "I have clips, need music and script"
+        hinglish: "Clips hain, music aur script aap dekhein"
+      - en: "Use stock footage and voiceover"
+        hinglish: "Stock footage aur voiceover use karein"
+    client_provides: true
+    glossary_terms: []
+
+  - id: subtitles_language
+    label: Captions and voiceover language
+    critical: false
+    question:
+      en: "Do you need on-screen captions, and in which language?"
+      hinglish: "Kya video mein on-screen captions chahiye, aur kis language mein?"
+    options:
+      - en: "No captions needed"
+        hinglish: "Captions nahi chahiye"
+      - en: "English captions"
+        hinglish: "English captions chahiye"
+      - en: "Hinglish or Hindi captions"
+        hinglish: "Hinglish ya Hindi captions chahiye"
+    client_provides: false
+    glossary_terms: []
+
+  - id: deliverable_format
+    label: Final deliverable format and project file
+    critical: false
+    question:
+      en: "Which video deliverable format do you need, and do you also need the source file?"
+      hinglish: "Aapko kaunsa video deliverable format chahiye, aur kya source file bhi chahiye?"
+    options:
+      - en: "1080p MP4 deliverable only"
+        hinglish: "Sirf 1080p MP4 deliverable"
+      - en: "4K MP4 deliverable only"
+        hinglish: "Sirf 4K MP4 deliverable"
+      - en: "MP4 plus editable project source file"
+        hinglish: "MP4 aur editable project source file dono"
+    client_provides: false
+    glossary_terms:
+      - deliverable
+      - source_file
+
+  - id: revisions
+    label: Number of edit revision rounds
+    critical: false
+    question:
+      en: "How many revision rounds should be included after the first cut?"
+      hinglish: "First cut ke baad kitne revision rounds include hone chahiye?"
+    options:
+      - en: "1 revision round"
+        hinglish: "1 revision round"
+      - en: "2 revision rounds"
+        hinglish: "2 revision rounds"
+      - en: "3 revision rounds"
+        hinglish: "3 revision rounds"
+    client_provides: false
+    glossary_terms:
+      - revision
+
+  - id: deadline
+    label: Target delivery date and flexibility
+    critical: true
+    question:
+      en: "When do you need the final video, and is that date fixed?"
+      hinglish: "Aapko final video kab tak chahiye, aur kya yeh date fixed hai?"
+    options:
+      - en: "Fixed date for campaign or post"
+        hinglish: "Campaign ya post ke liye fixed date hai"
+      - en: "Within 1 week, somewhat flexible"
+        hinglish: "1 hafte mein, thodi flexible hai"
+      - en: "Within 2 weeks, flexible"
+        hinglish: "2 hafte mein, flexible hai"
+    client_provides: true
+    glossary_terms: []

@@ -1,0 +1,119 @@
+work_type: general
+reviewed_by: null
+items:
+  - id: deliverable_scope
+    label: Exact deliverable count and format
+    critical: true
+    question:
+      en: "How many deliverables do you need, and in which file format?"
+      hinglish: "Aapko kitne deliverables chahiye, aur kis file format mein?"
+    options:
+      - en: "1 to 5 items in Google Docs or Sheet"
+        hinglish: "Google Docs ya Sheet mein 1 se 5 items"
+      - en: "6 to 15 items or posts"
+        hinglish: "6 se 15 items ya posts"
+      - en: "Over 15 items or bulk batch"
+        hinglish: "15 se zyada items ya bulk kaam"
+      - en: "Monthly ongoing package"
+        hinglish: "Har mahine ka fixed package"
+    client_provides: false
+    glossary_terms:
+      - deliverable
+
+  - id: source_inputs
+    label: Input files, accounts, or reference notes
+    critical: true
+    question:
+      en: "What raw notes, files, or account details will you share to start?"
+      hinglish: "Kaam shuru karne ke liye aap kaunse notes, files ya details share karenge?"
+    options:
+      - en: "All input files are ready to share"
+        hinglish: "Saari input files share karne ke liye ready hain"
+      - en: "Will share brief notes and links"
+        hinglish: "Short notes aur links share karunga"
+      - en: "Need freelancer to research from scratch"
+        hinglish: "Freelancer ko scratch se research karni hogi"
+    client_provides: true
+    glossary_terms: []
+
+  - id: tone_and_audience
+    label: Target audience, language, and style
+    critical: false
+    question:
+      en: "Who is the target audience, and which language or tone should be used?"
+      hinglish: "Target audience kaun hai, aur kaunsi language ya tone use karni hai?"
+    options:
+      - en: "Simple English, friendly tone"
+        hinglish: "Simple English, friendly tone"
+      - en: "Formal English, business tone"
+        hinglish: "Formal English, business tone"
+      - en: "Hinglish or mixed casual tone"
+        hinglish: "Hinglish ya casual mixed tone"
+    client_provides: false
+    glossary_terms: []
+
+  - id: seo_keywords
+    label: Search keywords or hashtags
+    critical: false
+    question:
+      en: "Do we need to include specific SEO keywords or hashtags?"
+      hinglish: "Kya kaam mein specific SEO keywords ya hashtags add karne hain?"
+    options:
+      - en: "No keywords needed"
+        hinglish: "Keywords ki zaroorat nahi hai"
+      - en: "Yes, I will provide the list"
+        hinglish: "Haan, main list share karunga"
+      - en: "Yes, please research basic keywords"
+        hinglish: "Haan, basic keywords aap research karein"
+    client_provides: true
+    glossary_terms:
+      - seo
+
+  - id: access_and_tools
+    label: Tools, spreadsheets, or platform access
+    critical: false
+    question:
+      en: "Do you need the work done in a specific tool or shared account?"
+      hinglish: "Kya kaam kisi khaas tool ya shared account par karna hai?"
+    options:
+      - en: "Deliver via email or WhatsApp files"
+        hinglish: "Email ya WhatsApp par files bhej dein"
+      - en: "Work directly in shared Google Sheet or Doc"
+        hinglish: "Shared Google Sheet ya Doc mein kaam karein"
+      - en: "Post or upload inside client account"
+        hinglish: "Client account ke andar upload ya post karein"
+    client_provides: true
+    glossary_terms: []
+
+  - id: revisions
+    label: Number of revision rounds
+    critical: false
+    question:
+      en: "How many revision rounds should be included after submission?"
+      hinglish: "Submit karne ke baad kitne revision rounds include hone chahiye?"
+    options:
+      - en: "1 revision round"
+        hinglish: "1 revision round"
+      - en: "2 revision rounds"
+        hinglish: "2 revision rounds"
+      - en: "3 revision rounds"
+        hinglish: "3 revision rounds"
+    client_provides: false
+    glossary_terms:
+      - revision
+
+  - id: deadline
+    label: Target completion date and flexibility
+    critical: true
+    question:
+      en: "When do you need this completed, and is that date fixed?"
+      hinglish: "Aapko yeh kaam kab tak complete chahiye, aur kya yeh date fixed hai?"
+    options:
+      - en: "Fixed date for a launch or deadline"
+        hinglish: "Launch ya deadline ke liye fixed date hai"
+      - en: "Within 1 week, somewhat flexible"
+        hinglish: "1 hafte mein, thodi flexible hai"
+      - en: "Within 2 weeks, flexible"
+        hinglish: "2 hafte mein, flexible hai"
+    client_provides: true
+    glossary_terms: []

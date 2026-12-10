@@ -1,0 +1,122 @@
+work_type: design
+reviewed_by: null
+items:
+  - id: deliverable_format
+    label: Needed design deliverables and file formats
+    critical: true
+    question:
+      en: "Which final deliverables and editable source file formats do you need?"
+      hinglish: "Aapko kaunse final deliverables aur editable source file formats chahiye?"
+    options:
+      - en: "PNG and PDF only"
+        hinglish: "Sirf PNG aur PDF chahiye"
+      - en: "Print-ready PDF plus source file"
+        hinglish: "Print-ready PDF aur source file dono"
+      - en: "Figma or Canva editable link"
+        hinglish: "Figma ya Canva ka editable link"
+      - en: "SVG, PNG, and vector source file"
+        hinglish: "SVG, PNG aur vector source file"
+    client_provides: false
+    glossary_terms:
+      - deliverable
+      - source_file
+
+  - id: brand_assets
+    label: Existing logo, colors, and fonts
+    critical: true
+    question:
+      en: "Do you already have a logo, brand colors, and fonts to follow?"
+      hinglish: "Kya aapke paas pehle se logo, brand colors aur fonts ready hain?"
+    options:
+      - en: "Yes, will share brand kit"
+        hinglish: "Haan, brand kit share karunga"
+      - en: "Only logo, suggest colors and fonts"
+        hinglish: "Sirf logo hai, colors aur fonts suggest karein"
+      - en: "Starting fresh, no brand kit"
+        hinglish: "Bilkul naya hai, koi brand kit nahi"
+    client_provides: true
+    glossary_terms: []
+
+  - id: dimensions_usage
+    label: Print or digital sizes and platforms
+    critical: true
+    question:
+      en: "Where will these designs be used and in what sizes?"
+      hinglish: "Yeh designs kahan use honge aur kis size mein chahiye?"
+    options:
+      - en: "Instagram posts and stories"
+        hinglish: "Instagram posts aur stories ke liye"
+      - en: "Print flyers, menus, or packaging"
+        hinglish: "Print flyers, menu ya packaging ke liye"
+      - en: "Website banners and digital ads"
+        hinglish: "Website banners aur digital ads ke liye"
+      - en: "Both print and social media sizes"
+        hinglish: "Print aur social media dono sizes"
+    client_provides: false
+    glossary_terms: []
+
+  - id: copy_text
+    label: Exact text and taglines to include
+    critical: false
+    question:
+      en: "Will you share the exact headings, prices, and contact text?"
+      hinglish: "Kya aap exact headings, prices aur contact text share karenge?"
+    options:
+      - en: "Yes, exact text is ready"
+        hinglish: "Haan, exact text ready hai"
+      - en: "I have rough points, please polish"
+        hinglish: "Rough points hain, aap polish kar dein"
+      - en: "Need placeholder text for now"
+        hinglish: "Abhi placeholder text daal dein"
+    client_provides: true
+    glossary_terms: []
+
+  - id: mockup_preview
+    label: Realistic preview mockups
+    critical: false
+    question:
+      en: "Do you also need a mockup showing the design on a product or screen?"
+      hinglish: "Kya aapko product ya screen par design dikhane wala mockup bhi chahiye?"
+    options:
+      - en: "No, flat design files only"
+        hinglish: "Nahi, sirf flat design files chahiye"
+      - en: "Yes, 1 to 2 preview mockups"
+        hinglish: "Haan, 1 se 2 preview mockups"
+      - en: "Yes, 3 or more product mockups"
+        hinglish: "Haan, 3 ya zyada product mockups"
+    client_provides: false
+    glossary_terms:
+      - mockup
+
+  - id: revisions
+    label: Number of design revision rounds
+    critical: false
+    question:
+      en: "How many revision rounds should be included after the initial concepts?"
+      hinglish: "Initial concepts dikhane ke baad kitne revision rounds include hone chahiye?"
+    options:
+      - en: "1 revision round"
+        hinglish: "1 revision round"
+      - en: "2 revision rounds"
+        hinglish: "2 revision rounds"
+      - en: "3 revision rounds"
+        hinglish: "3 revision rounds"
+    client_provides: false
+    glossary_terms:
+      - revision
+
+  - id: deadline
+    label: Final delivery date and flexibility
+    critical: true
+    question:
+      en: "When do you need the final designs, and is that date fixed?"
+      hinglish: "Aapko final designs kab tak chahiye, aur kya yeh date fixed hai?"
+    options:
+      - en: "Fixed date for printing or launch"
+        hinglish: "Printing ya launch ke liye fixed date hai"
+      - en: "Within 1 week, somewhat flexible"
+        hinglish: "1 hafte mein, thodi flexible hai"
+      - en: "Within 2 weeks, flexible"
+        hinglish: "2 hafte mein, flexible hai"
+    client_provides: true
+    glossary_terms: []

@@ -1,0 +1,12 @@
+# QA Evidence Log — NEXORA (BriefReady)
+
+Every run is recorded honestly. No skipped or unavailable checks are marked `PASS`.
+
+| Date | Tester | Build / Commit | Scope | Test Data Type | Result | Issue / Blocker ID | Notes |
+|---|---|---|---|---|---|---|---|
+| 2026-12-08 | Akshara / QA Eng | `akshara/whatsapp-parser` (`84b5b38` + uncommitted) | Q1 WhatsApp parser (`python -m pytest tests/test_whatsapp_parser.py -q`) | Synthetic | PASS | None | 19 passed (Android/iPhone formats, Indian DD/MM/YYYY vs MM/DD/YYYY consistency, UTF-8 BOM, CRLF/LF, `\u200e`/`\u202f` iOS marks, wrapped lines, emoji, system notices, false-skip prevention, unsupported `.zip`). |
+| 2026-12-08 | Akshara / QA Eng | `akshara/whatsapp-parser` (`84b5b38` + uncommitted) | Q2 Redaction (`python -m pytest tests/test_redaction.py -q`) | Synthetic | PASS | None | 10 passed (phone, email, UPI, PAN, Aadhaar, repeated values, mixed case, punctuation, false-positive controls, overlapping longest-first literal `extra_hide`, exception non-leak). |
+| 2026-12-08 | Akshara / QA Eng | `akshara/whatsapp-parser` (`84b5b38` + uncommitted) | Q3 Reference data & Q4 Golden schema (`python -m pytest tests/test_reference_data.py -q`) | Synthetic | PASS | None | 13 passed (`web.yaml`, `design.yaml`, `video.yaml`, `general.yaml`, `terms.json`, `templates.yaml`, `labels.json`, `changes.json`, `requests/*.txt`). Note: checklists have `reviewed_by: null`; golden labels have not yet been spot-checked by a second teammate. |
+| 2026-12-08 | Akshara / QA Eng | `akshara/whatsapp-parser` (`84b5b38` + uncommitted) | Q5 API Smoke Test (`python ../../scripts/smoke_test.py`) | Synthetic | NOT RUN | `DEP-API-01` | Local API server at `http://localhost:8000` is unavailable and `apps/api/main.py`, `routers/`, `services/`, `models.py`, and `pipeline/` implementations are not yet in the repository. |
+| 2026-12-08 | Akshara / QA Eng | `akshara/whatsapp-parser` (`84b5b38` + uncommitted) | Q5 Manual QA Checklist (API + AI + Frontend flows) | Synthetic | NOT RUN | `DEP-API-01`, `DEP-PIPE-01`, `DEP-WEB-01` | Blocked until Aryan (API/DB/routes), Atharva (pipeline/prompts), and Krishna (frontend pages) merge their implementations. |
+| 2026-12-08 | Akshara / QA Eng | `akshara/whatsapp-parser` (`84b5b38` + uncommitted) | Q5 Primary User Research | N/A | 0 interviews conducted | `RES-01` | 0 interviews conducted. Template recorded in `QA/research_log.md`. |
