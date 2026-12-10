@@ -13,7 +13,8 @@ class Settings:
         self.ENV: str = os.getenv("ENV", "dev")
 
         # Database address (SQLite file by default)
-        self.DATABASE_URL: str = os.getenv("DATABASE_URL", "sqlite:///./briefready.db")
+        _db_url = os.getenv("DATABASE_URL", "sqlite:///./briefready.db")
+        self.DATABASE_URL: str = "postgresql://" + _db_url[len("postgres://"):] if _db_url.startswith("postgres://") else _db_url
 
         # The JWT secret signs login tokens. Only dev may use the fallback.
         jwt_secret = os.getenv("JWT_SECRET")
